@@ -107,6 +107,11 @@ Apply these guidelines when writing or reviewing code in this codebase.
 - A prune, omit or strip step that exits 0 has not proven it removed anything; tool semantics often change across layouts and versions. Inspect the result (list the image's `node_modules`, the tarball's files) before a comment claims what is gone
 - *Example:* in the npm workspace, `npm prune --omit=dev -w sdk -w proof-interceptor` left eslint, vitest and typescript-eslint hoisted at the root, and npm 10's fresh `npm ci --omit=dev -w ...` still nested them; the image only lost them once a separate stage ran that install under npm 11
 
+### A resumed scan reports additions only; do not use it to replace state
+- A cursor records how far a scan got, so resuming returns what appeared past it and says nothing about what was there before. Replacing stored state with a resumed result drops everything older, and merging it in keeps entries that have since become invalid. Rescan from the start when the stored state must be exact
+- Check what else the cursor carries: a value cached for one pagination session (a total, a boundary) turns stale when the cursor is reused in a later session
+- *Example:* note discovery resumed from the registry's cursor and the compiler replaced a token's notes with the result, so a note from a new sender wiped the user's older notes; the cursor also cached each subchannel's note count, so the service never looked for notes added to a known subchannel
+
 ### Check a cross-layer mirror case by case against the rule it mirrors
 - When one layer re-implements a rule another layer enforces (an off-chain resolver mirroring an on-chain match), enumerate the source rule's cases and state the mirror's answer for each. Do not reason from the mirror's own model of the world, which is where the blind spots live
 - A case the mirror folds into another (three different inputs all answering "nobody") is exactly where the two layers drift once the source rule changes
