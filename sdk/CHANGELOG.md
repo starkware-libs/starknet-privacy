@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Fixed
+
+- An operation built with a reused registry and `autoDiscover.notes` no longer loses track of
+  unspent notes. Note discovery resumed from the registry's cursor, which returns only notes past
+  it, so with `IndexerDiscoveryProvider` a note from a new sender replaced the token's older notes
+  in the registry, and a note arriving on a channel the cursor already covered was never found.
+  Both failed with `Insufficient balance` while the funds were there. The compiler now scans notes
+  from the start on every discovery, still sending the cursor's block for reorg detection, and
+  clears the registry notes of a discovered token the scan finds none for. Each such operation
+  costs a full note scan.
+
 ## 0.14.4-RC.2
 
 ### Breaking

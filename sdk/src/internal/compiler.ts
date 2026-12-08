@@ -685,13 +685,24 @@ export class ActionCompiler {
           this.userAddress,
           this.userViewingKey,
           {
-            cursor: registry.cursor,
+            // Scan from the first note. A scan resumed from the registry's cursor returns only
+            // notes past it, so it cannot report a registry note spent since, and the service
+            // does not look again at a subchannel whose note count the cursor caches. The
+            // cursor's block is kept so the provider still detects a reorg.
+            cursor: registry.cursor && {
+              blockId: registry.cursor.blockId,
+              incomingChannels: new AddressMap(),
+            },
             tokens: tokensToDiscover,
             blockIdentifier: options?.provingBlockId,
           }
         );
 
-        // Replace registry notes (don't merge - some may have been spent)
+        // The scan covers every unspent note of the tokens it ran for, so replace their registry
+        // notes, including for a token it found no notes for
+        for (const token of tokensToDiscover ?? [...registry.notes.keys()]) {
+          registry.notes.delete(token);
+        }
         for (const [token, discoveredNotes] of notes.entries()) {
           registry.notes.set(token, discoveredNotes);
         }
