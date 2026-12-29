@@ -6,6 +6,11 @@
 
 - Note auto-selection (`autoSelectNotes`) leaves zero-amount notes out of the selected inputs.
 
+### Fixed
+
+- Testing: `MockPoolContract` refuses a `UseNote` of a zero-amount note with
+  `ZERO_NOTE_AMOUNT_USAGE`, as the pool does.
+
 ## 0.14.4-RC.2
 
 ### Breaking
