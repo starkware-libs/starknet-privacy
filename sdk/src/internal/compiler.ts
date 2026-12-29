@@ -714,6 +714,7 @@ export class ActionCompiler {
         // TODO: Implement an 'exact' strategy that selects notes exactly to cover the deficit
         for (const note of availableNotes.slice().sort((a, b) => Number(b.amount - a.amount))) {
           if (usedNoteIds.has(note.id)) continue; // Skip used notes
+          if (note.amount === 0n) continue; // Adds nothing to the balance
 
           actions.useNotes.push({ token, note });
           balance += note.amount;

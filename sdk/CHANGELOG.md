@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Note auto-selection (`autoSelectNotes`) leaves zero-amount notes out of the selected inputs.
+
 ## 0.14.4-RC.2
 
 ### Breaking
