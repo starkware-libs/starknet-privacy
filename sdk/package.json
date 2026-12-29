@@ -49,6 +49,7 @@
     "generate": "npm run scarb:build && npm run generate:abi && npm run generate:anonymizer-abi && npm run generate:client-actions && npm run generate:cairo-hashes && npm run generate:pool-interface && npm run generate:cairo-refs",
     "build": "tsc -p tsconfig.build.json",
     "build:browser": "npx tsx scripts/build-browser.ts",
+    "build:release": "npm run clean && npm run build && npm run build:browser",
     "lint": "prettier --check src/ tests/ && eslint src/ tests/ && tsc --noEmit -p tsconfig.build.json",
     "format": "prettier --write src/ tests/ && eslint --fix src/ tests/",
     "test": "vitest run",

@@ -12,18 +12,30 @@ To publish a release:
    the same `x.y.z`: `0.14.3-rc.9` fits `^0.14.3-rc.8`, but `0.14.4-rc.0` and `0.15.0` do not.
    Client CI fails until the range covers the SDK version; check locally with
    `npm run check:sdk-peer-range -w client`
-2. Authenticate with GitHub Packages:
+2. Authenticate with GitHub Packages, using a token that has the `write:packages` scope:
    ```sh
    echo "//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN" >> ~/.npmrc
    ```
-3. Build and publish:
+3. Build and publish, from the release commit and with the toolchain in the repo-root
+   `.tool-versions` (`npm run generate` builds and tests the Cairo code with `scarb` and `snforge`):
+
    ```sh
    cd sdk
    npm ci
    npm run generate
-   npm run build
-   npm publish
+   npm run build:release
+   npm publish --dry-run --tag latest
+   npm publish --tag latest
    ```
+
+   - `npm run build:release` empties `dist`, then runs `npm run build` and `npm run build:browser`.
+     `npm run build` alone leaves the output of source files deleted since an earlier build in
+     `dist`, and does not write the `dist/browser` bundles that the `./browser` and
+     `./browser/testing` exports point to.
+   - `--tag` is required: npm 11 refuses to publish a prerelease version without one. Release
+     candidates go out under `latest`, the tag `npm install` resolves when given no version.
+   - Read the version and the file list that `npm publish --dry-run` prints before the real
+     publish. GitHub Packages does not let a published version be replaced.
 
 ## Prerequisites
 

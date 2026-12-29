@@ -48,7 +48,7 @@ jobs:
           echo "tag=branch-${BRANCH}" >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: npm run build
+        run: npm run build:release
 
       - name: Pack tarball
         id: pack

@@ -107,6 +107,10 @@ Apply these guidelines when writing or reviewing code in this codebase.
 - A prune, omit or strip step that exits 0 has not proven it removed anything; tool semantics often change across layouts and versions. Inspect the result (list the image's `node_modules`, the tarball's files) before a comment claims what is gone
 - *Example:* in the npm workspace, `npm prune --omit=dev -w sdk -w proof-interceptor` left eslint, vitest and typescript-eslint hoisted at the root, and npm 10's fresh `npm ci --omit=dev -w ...` still nested them; the image only lost them once a separate stage ran that install under npm 11
 
+### Pack from an empty output directory, and check the tarball against the manifest
+- A compiler that only writes files never removes the output of a source file deleted since, and a `files` entry naming the output directory publishes whatever is in it. Empty that directory before the build that gets packed, then check that every `exports` target is in the tarball and that it holds no module without a source file
+- *Example:* SDK `0.14.4-rc.2` shipped `dist/internal/sub-accounts.js`, `pool-mode.js`, `pool-capability.js` and `dist/testing/mock-proving.js`, none of which had a source file at the release commit. A build from a fresh clone had none of them, and also lacked the `dist/browser` bundles two `exports` entries point to, because `npm run build` does not write them
+
 ### Check a cross-layer mirror case by case against the rule it mirrors
 - When one layer re-implements a rule another layer enforces (an off-chain resolver mirroring an on-chain match), enumerate the source rule's cases and state the mirror's answer for each. Do not reason from the mirror's own model of the world, which is where the blind spots live
 - A case the mirror folds into another (three different inputs all answering "nobody") is exactly where the two layers drift once the source rule changes
