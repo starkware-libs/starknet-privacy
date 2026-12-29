@@ -469,7 +469,7 @@ const result = await transfers
 | ----------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `autoRegister`    | `boolean`               | Automatically register if user has no viewing key on-chain                                                                                                       |
 | `autoSetup`       | `boolean`               | Automatically open channels and token subchannels as needed                                                                                                      |
-| `autoSelectNotes` | `"all" \| "naive"`      | Automatically select input notes (`"all"` uses every note, `"naive"` selects minimum)                                                                            |
+| `autoSelectNotes` | `"all" \| "naive"`      | Automatically select input notes (`"all"` uses every note that carries value, `"naive"` selects minimum)                                                         |
 | `autoDiscover`    | `{ notes?, channels? }` | Refresh notes/channels before executing (`"missing"`, `"refresh"`, or `"all"`)                                                                                   |
 | `registry`        | `PrivateRegistry`       | User's private state (channels, notes, cursor)                                                                                                                   |
 | `registryConst`   | `boolean`               | If true, returns a new registry instead of mutating the provided one                                                                                             |

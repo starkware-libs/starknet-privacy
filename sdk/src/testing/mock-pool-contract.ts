@@ -752,7 +752,13 @@ export class MockPoolContract implements MockContract, PoolContractInterface {
     );
 
     const noteId = compute_note_id(channelKey, token, index);
-    assert(this.notes.has(noteId), () => `Note ${noteId} does not exist`);
+    const note = this.get_decrypted_note(channelKey, index, token);
+    assert(note, () => `Note ${noteId} does not exist`);
+    // Mirrors the pool, which refuses to spend a note that carries no value
+    assert(
+      note.amount !== 0n,
+      () => `ZERO_NOTE_AMOUNT_USAGE: note ${toHex(noteId)} carries no value`
+    );
 
     const nullifier = compute_nullifier(channelKey, token, index, toBigInt(ownerPrivateKey));
 
