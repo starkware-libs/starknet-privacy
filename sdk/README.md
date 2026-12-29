@@ -23,17 +23,15 @@ To publish a release:
    cd sdk
    npm ci
    npm run generate
-   npm run clean
-   npm run build
-   npm run build:browser
+   npm run build:release
    npm publish --dry-run --tag latest
    npm publish --tag latest
    ```
 
-   - `npm run clean` removes `dist`. `npm run build` does not, so without it the package also
-     carries the output of source files deleted since an earlier build.
-   - `npm run build:browser` writes the `dist/browser` bundles that the `./browser` and
-     `./browser/testing` exports point to. `npm run build` does not write them.
+   - `npm run build:release` empties `dist`, then runs `npm run build` and `npm run build:browser`.
+     `npm run build` alone leaves the output of source files deleted since an earlier build in
+     `dist`, and does not write the `dist/browser` bundles that the `./browser` and
+     `./browser/testing` exports point to.
    - `--tag` is required: npm 11 refuses to publish a prerelease version without one. Release
      candidates go out under `latest`, the tag `npm install` resolves when given no version.
    - Read the version and the file list that `npm publish --dry-run` prints before the real
